@@ -1,0 +1,94 @@
+# MUTHR_CODE — Configuration Reference
+# Copy to: ~/.config/muthrcode/config.toml
+# Contact: alex@obsidianquantitative.com
+
+# ── Autonomy Level ─────────────────────────────────────────────────────────────
+# supervised  → Agent asks before file writes and shell commands
+# trusted     → Agent proceeds but logs all actions
+# autonomous  → Full autonomy, minimal confirmation
+autonomy = "supervised"
+
+# ── Database ───────────────────────────────────────────────────────────────────
+database_path = "~/.config/muthrcode/muthrcode.db"   # SQLite WAL mode
+
+# ── Skills ────────────────────────────────────────────────────────────────────
+skills_dir = "~/.config/muthrcode/skills"
+
+# ── Providers ─────────────────────────────────────────────────────────────────
+[providers.anthropic]
+type = "anthropic"
+api_key = "$ANTHROPIC_API_KEY"    # Set: export ANTHROPIC_API_KEY=sk-ant-...
+
+[providers.anthropic.models.claude-sonnet]
+context = 200000
+output  = 8192
+
+[providers.anthropic.models.claude-opus]
+context = 200000
+output  = 8192
+
+[providers.ollama]
+type     = "openai_compatible"
+base_url = "http://localhost:11434/v1"
+api_key  = "ollama"               # Ollama ignores this field
+
+[providers.ollama.models.devstral]
+context = 128000
+output  = 8192
+
+# Additional OpenAI-compatible providers (optional)
+# [providers.xai]
+# type     = "openai_compatible"
+# base_url = "https://api.x.ai/v1"
+# api_key  = "$XAI_API_KEY"
+
+# ── Agent Model Assignment ─────────────────────────────────────────────────────
+[agents]
+commander = "anthropic/claude-sonnet-4-20250514"   # Primary orchestrator
+scout     = "ollama/devstral"                       # Codebase exploration
+builder   = "anthropic/claude-opus-4-20250514"     # Heavy implementation
+fixer     = "ollama/devstral"                       # Bug fixes
+oracle    = "anthropic/claude-opus-4-20250514"     # Architecture decisions
+
+# Council mode participants (multi-model consensus)
+council = [
+    "anthropic/claude-opus-4-20250514",
+    "anthropic/claude-sonnet-4-20250514",
+    "ollama/devstral",
+]
+
+# ── Category Routing ───────────────────────────────────────────────────────────
+# WEYLAND routes tasks to the optimal model based on intent classification
+[categories]
+deep        = "anthropic/claude-opus-4-20250514"    # Complex multi-file tasks
+quick       = "ollama/devstral"                     # Simple edits, questions
+exploration = "ollama/devstral"                     # Codebase exploration
+ultrabrain  = "anthropic/claude-opus-4-20250514"    # Architecture, design
+visual      = "anthropic/claude-sonnet-4-20250514"  # UI, screenshots
+compaction  = "ollama/devstral"                     # Context summarization
+
+# ── Autoskills ─────────────────────────────────────────────────────────────────
+[autoskills]
+enabled            = true
+heartbeat_interval = 300    # seconds — scan for new skills
+scan_dirs          = ["~/.config/muthrcode/skills"]
+
+# ── Context Management ─────────────────────────────────────────────────────────
+[context]
+compact_trigger_pct = 70    # Trigger compaction at 70% context usage
+compact_target_pct  = 40    # Compact down to 40% after trigger
+hot_turns           = 4     # Keep last 4 turns verbatim during compaction
+phase_aware_tools   = true  # Filter tools by current execution phase
+
+# ── Containment (Security) ────────────────────────────────────────────────────
+[containment]
+forbidden = [
+    "**/.env",
+    "**/.ssh/**",
+    "**/secrets/**",
+    "**/credentials/**",
+    "/etc/passwd",
+    "/etc/shadow",
+    "**/*.pem",
+    "**/*.key",
+]

@@ -1,0 +1,105 @@
+# MUTHR_CODE — Elite Agentic Coding & Data Science Harness
+# Capability Manifest v4.0
+# Built by Obsidian Quantitative | obsidianquantitative.com
+# Contact: alex@obsidianquantitative.com
+
+version: "4.0.0"
+status: "in_development"
+platform: "MUTHR_CODE"
+tagline: "Elite Agentic Coding & Data Science Harness · Agent Swarm Management"
+
+build:
+  language: Rust
+  min_rust_version: "1.75"
+  gui_framework: "Tauri v2"
+  tui_framework: "ratatui + crossterm"
+  binary_size: "~10MB"
+  async_runtime: "Tokio"
+
+orchestrator:
+  engine: WEYLAND
+  pipeline_stages: 7
+  description: "Classify → Gate → Route → Activate → Execute → Score → Persist"
+
+execution:
+  loop: RALPH
+  description: "Reason-Act-Loop-Plan-Handle"
+  max_iterations: 25
+
+agents:
+  total: 5
+  roster:
+    - name: commander   model: "claude-sonnet"  role: "Primary orchestrator"
+    - name: scout       model: "ollama/devstral" role: "Codebase exploration"
+    - name: builder     model: "claude-opus"     role: "Heavy implementation"
+    - name: fixer       model: "ollama/devstral" role: "Bug repair"
+    - name: oracle      model: "claude-opus"     role: "Architecture decisions"
+  modes:
+    swarm: "Parallel multi-agent task decomposition"
+    council: "Multi-model consensus voting"
+
+scoring:
+  system: "MQ Score (MUTHR Quality)"
+  range: "0.0 – 1.0"
+  components: [accuracy, cost_efficiency, speed, context_health]
+  weights: [0.40, 0.20, 0.20, 0.20]
+  persistence: "SQLite task_metrics table"
+
+providers:
+  native: ["Anthropic Messages API"]
+  compatible: ["Ollama", "xAI/Grok", "vLLM", "any OpenAI-compatible endpoint"]
+
+data_science:
+  python_kernel: "Persistent subprocess (muthr_runner.py)"
+  protocol: "JSON-line stdin/stdout"
+  output_types: [plotly, datatable, image, html, text, error]
+  dataview_port: 8765
+  server: "Axum HTTP + WebSocket"
+
+security:
+  guard: "Containment Guard"
+  autonomy_levels: [supervised, trusted, autonomous]
+  path_acls: "glob-based forbidden patterns"
+  command_filter: "dangerous pattern blocking"
+  hashline: "SHA256 per-file integrity"
+  audit: "SQLite full audit trail"
+
+skills:
+  format: "Hot-reloadable TOML"
+  tiers: [T1, T2, T3]
+  t1_max: 14
+  t2_max: 8
+  t3: unlimited
+  heartbeat: "300s autoskills rescan"
+
+memory:
+  engine: "SQLite (WAL mode)"
+  db_path: "~/.config/muthrcode/muthrcode.db"
+  tables: 6
+  tables_list: [sessions, messages, learnings, task_metrics, harness_versions, shared_memory]
+
+gui:
+  framework: "Tauri v2"
+  theme: "BLACKOUT"
+  ipc_commands: 11
+  sidebar_sections: 15
+  frontend: "Vanilla HTML/CSS/JS (no Node.js required)"
+
+tui:
+  framework: "ratatui"
+  layout: "3-column (sidebar + chat + data panel)"
+  tick_rate: "50ms"
+
+config:
+  path: "~/.config/muthrcode/config.toml"
+  format: "TOML with ~ expansion and $ENV_VAR substitution"
+
+slash_commands:
+  - /clear /compact /tokens /model /ultrawork /council /scout
+  - /code-review /debloat /mq /health /skills /lessons /swarm /run-intelligence
+
+built_by:
+  firm: "Obsidian Quantitative"
+  website: "https://obsidianquantitative.com"
+  contact: "alex@obsidianquantitative.com"
+  location: "Montecito, California"
